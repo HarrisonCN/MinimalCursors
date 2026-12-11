@@ -1,4 +1,4 @@
-# MinimalCursors · Cursor Concept 3 极简流光动态鼠标指针套件
+# MinimalCursors · Cursor Concept 3 极简流光动态鼠标指针套件（已基本适配所有形态，所以不再更新，若有未适配的形态请于yokarsleep@gamil.com联系我增加）
 
 一套面向 Windows 10 / 11 的高质感全动态鼠标指针套件，包含 **4 套配色主题 × 40 个全动态角色 × 4 档 DPI 原生尺寸（`32 / 40 / 48 / 64px`）**，并附带无侵入式的**文档/应用扩展指针覆盖引擎**与**同色系极简流光粒子拖尾特效**。
 
