@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cursor Concept 3 — 极简流光鼠标指针套装预览</title>
+  <style>
+    :root {
+      --bg-sage-1: #b6d4a5;
+      --bg-sage-2: #d4e4c8;
+      --card-glass: rgba(255, 255, 255, 0.36);
+      --text-main: #1f2721;
+      --text-muted: #465449;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 25% 20%, #d8e8c8 0%, #abc89b 48%, #90b083 100%);
+      color: var(--text-main);
+      padding: 36px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: url("./Concept-Mint/01_normal.cur"), auto;
+    }
+    .board {
+      width: 100%;
+      max-width: 1320px;
+      background: linear-gradient(135deg, rgba(212, 230, 196, 0.85), rgba(232, 242, 224, 0.78));
+      backdrop-filter: blur(20px);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 28px 70px rgba(25, 42, 28, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      padding: 42px 36px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+      position: relative;
+    }
+    .header .watermark {
+      font-size: 86px;
+      font-weight: 900;
+      color: rgba(35, 55, 40, 0.08);
+      line-height: 0.7;
+      user-select: none;
+    }
+    .header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-top: -22px;
+      color: #1c241e;
+    }
+    .header p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Fluid Animation Live Strip */
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #263329;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-pill {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #1f2721;
+      color: #d8f3b8;
+      font-weight: 600;
+    }
+    .fluid-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .fluid-card {
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .fluid-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .fluid-card canvas {
+      width: 84px;
+      height: 84px;
+    }
+    .fluid-card .title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e2620;
+    }
+    .fluid-card .sub {
+      font-size: 11px;
+      color: #526356;
+    }
+
+    /* Full 17-Column Theme Matrix */
+    .matrix-wrap {
+      overflow-x: auto;
+      background: rgba(255, 255, 255, 0.32);
+      border-radius: 20px;
+      padding: 22px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    table.cursor-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1080px;
+    }
+    table.cursor-matrix th {
+      font-size: 11px;
+      font-weight: 600;
+      color: #3f4f42;
+      padding-bottom: 12px;
+      text-align: center;
+    }
+    table.cursor-matrix th.theme-col {
+      text-align: left;
+      width: 110px;
+      padding-left: 8px;
+    }
+    table.cursor-matrix td {
+      padding: 8px 3px;
+      text-align: center;
+    }
+    table.cursor-matrix td.theme-label {
+      text-align: left;
+      font-weight: 700;
+      font-size: 14px;
+      color: #1e2620;
+      padding-left: 8px;
+      cursor: pointer;
+    }
+    table.cursor-matrix tr {
+      border-radius: 12px;
+      transition: background 0.15s ease;
+    }
+    table.cursor-matrix tbody tr:hover {
+      background: rgba(255, 255, 255, 0.42);
+    }
+    table.cursor-matrix .sprite-cell {
+      width: 48px;
+      height: 48px;
+      display: inline-block;
+      vertical-align: middle;
+      background-repeat: no-repeat;
+      background-size: 768px 48px;
+      animation: spritePlay 0.96s steps(16) infinite;
+      transition: transform 0.18s ease;
+    }
+    table.cursor-matrix .sprite-cell:hover {
+      transform: scale(1.32);
+    }
+    @keyframes spritePlay {
+      from { background-position: 0px 0px; }
+      to   { background-position: -768px 0px; }
+    }
+
+    /* Interactive Hover Playground */
+    .playground {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .play-box {
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px dashed rgba(45, 65, 50, 0.28);
+      border-radius: 14px;
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #243027;
+      transition: all 0.15s ease;
+    }
+    .play-box .mini-sprite {
+      width: 36px;
+      height: 36px;
+      background-repeat: no-repeat;
+      background-size: 576px 36px;
+      animation: miniSpritePlay 0.96s steps(16) infinite;
+      flex-shrink: 0;
+    }
+    @keyframes miniSpritePlay {
+      from { background-position: 0px 0px; }
+      to   { background-position: -576px 0px; }
+    }
+    .play-box:hover {
+      background: rgba(255, 255, 255, 0.85);
+      border-style: solid;
+      border-color: #2c3e30;
+    }
+    .theme-switcher {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .theme-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(30, 40, 32, 0.25);
+      background: rgba(255, 255, 255, 0.65);
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e2620;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .theme-btn.active, .theme-btn:hover {
+      background: #1f2721;
+      color: #dff7c4;
+      border-color: #1f2721;
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <div class="header">
+      <div class="watermark">3</div>
+      <h1>Cursor Concept · 全动态极简流光系列</h1>
+      <p>全套 17 款均为 .ANI 动态指针：内部双色液态波浪 + 沙漏流沙翻转 + 徽章呼吸 + 箭头伸缩</p>
+      <div class="theme-switcher">
+        <button class="theme-btn active" onclick="setTheme('Concept-Mint', this)">Mint · 薄荷流光</button>
+        <button class="theme-btn" onclick="setTheme('Concept-Yogurt', this)">Yogurt · 冰川青蓝</button>
+        <button class="theme-btn" onclick="setTheme('Concept-Dark', this)">Dark · 曜石暗夜</button>
+        <button class="theme-btn" onclick="setTheme('Concept-Light', this)">Light · 纯净云白</button>
+      </div>
+      <div class="theme-switcher" style="margin-top: 10px;">
+        <button class="theme-btn active" id="trail-btn-bubble" onclick="setTrailMode('bubble', this)">拖尾：● 圆润珠链 (推荐)</button>
+        <button class="theme-btn" id="trail-btn-ribbon" onclick="setTrailMode('ribbon', this)">拖尾：〰 流光丝带</button>
+        <button class="theme-btn" id="trail-btn-sparkle" onclick="setTrailMode('sparkle', this)">拖尾：✦ 星尘微粒</button>
+        <button class="theme-btn" id="trail-btn-off" onclick="setTrailMode('off', this)">⭕ 关闭拖尾</button>
+      </div>
+    </div>
+    <canvas id="trail-overlay" style="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;"></canvas>
+
+    <div class="section-title">
+      <span>核心流沙与徽章特写 (60fps 放大演示)</span>
+      <span class="badge-pill">全套 17 款均带动态与流体波浪</span>
+    </div>
+
+    <div class="fluid-strip">
+      <div class="fluid-card">
+        <canvas id="cv-normal" width="128" height="128"></canvas>
+        <div class="title">正常选择 (Normal)</div>
+        <div class="sub">01_normal.ani · 果冻呼吸+尾翼+S波浪</div>
+      </div>
+      <div class="fluid-card">
+        <canvas id="cv-working" width="128" height="128"></canvas>
+        <div class="title">后台运行 (Working)</div>
+        <div class="sub">03_working.ani · 液态流沙+翻转</div>
+      </div>
+      <div class="fluid-card">
+        <canvas id="cv-busy" width="128" height="128"></canvas>
+        <div class="title">忙 / 等待 (Busy)</div>
+        <div class="sub">04_busy.ani · 双腔流沙波纹</div>
+      </div>
+      <div class="fluid-card">
+        <canvas id="cv-help" width="128" height="128"></canvas>
+        <div class="title">帮助选择 (Help)</div>
+        <div class="sub">02_help.ani · 问号一笔书写+弹跳突出</div>
+      </div>
+      <div class="fluid-card">
+        <canvas id="cv-unavail" width="128" height="128"></canvas>
+        <div class="title">不可用 (Unavailable)</div>
+        <div class="sub">08_unavailable.ani · 红叉一笔书写+弹跳突出</div>
+      </div>
+      <div class="fluid-card">
+        <canvas id="cv-pin" width="128" height="128"></canvas>
+        <div class="title">位置手型 (Pin)</div>
+        <div class="sub">16_pin.ani · 食指轻点+图钉下压</div>
+      </div>
+      <div class="fluid-card">
+        <canvas id="cv-link" width="128" height="128"></canvas>
+        <div class="title">链接手型 (Link)</div>
+        <div class="sub">15_link.ani · 食指轻点+液态波浪</div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>全套 17 款动态指针 × 4 大主题实时律动总览 (每一格均为真实 .ANI 序列帧动画)</span>
+    </div>
+
+    <div class="matrix-wrap">
+      <table class="cursor-matrix">
+        <thead>
+          <tr>
+            <th class="theme-col">Theme</th>
+            <th>正常</th>
+            <th>后台</th>
+            <th>忙</th>
+            <th>帮助</th>
+            <th>禁用</th>
+            <th>链接</th>
+            <th>位置</th>
+            <th>个人</th>
+            <th>手写</th>
+            <th>对角1</th>
+            <th>垂直</th>
+            <th>对角2</th>
+            <th>水平</th>
+            <th>移动</th>
+            <th>候选</th>
+            <th>精确</th>
+            <th>文本</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+
+    <div class="section-title">
+      <span>17 款动态指针分项预览卡片</span>
+    </div>
+    <div class="playground" id="playground"></div>
+  </div>
+
+  <script>
+    const SLUGS = [
+      ["normal", "01_normal.cur", "正常选择 (呼吸+尾翼+波浪)"],
+      ["working", "03_working.cur", "后台运行 (流沙+翻转)"],
+      ["busy", "04_busy.cur", "忙 / 沙漏 (流沙+翻转)"],
+      ["help", "02_help.cur", "帮助选择 (一笔写?+弹跳)"],
+      ["unavailable", "08_unavailable.cur", "不可用 (一笔写红×+弹跳)"],
+      ["link", "15_link.cur", "链接手型 (食指轻点)"],
+      ["pin", "16_pin.cur", "位置选择 (图钉下压)"],
+      ["person", "17_person.cur", "个人选择 (点头呼吸)"],
+      ["handwriting", "07_handwriting.cur", "手写笔 (笔尖书写)"],
+      ["diagonal1", "11_diagonal1.cur", "对角线 1 (双向伸缩)"],
+      ["vertical", "09_vertical.cur", "垂直调整 (上下伸缩)"],
+      ["diagonal2", "12_diagonal2.cur", "对角线 2 (双向伸缩)"],
+      ["horizontal", "10_horizontal.cur", "水平调整 (左右伸缩)"],
+      ["move", "13_move.cur", "四向移动 (四向扩张)"],
+      ["alternate", "14_alternate.cur", "候选箭头 (上下弹跳)"],
+      ["precision", "05_precision.cur", "精确十字 (雷达呼吸环)"],
+      ["text", "06_text.cur", "文本输入 (呼吸流光)"]
+    ];
+
+    const THEMES = [
+      { id: "Concept-Light", label: "Light", c1: "#ffffff", c2: "#e1f1ff", bg: "#d2e0f2", liq: "#4ba2fa", str: "#1e222c", hal: "#ffffff", glyph: "#1e222c" },
+      { id: "Concept-Dark",  label: "Dark",  c1: "#161a22", c2: "#2e3e58", bg: "#485c7c", liq: "#55d7ff", str: "#fcfdff", hal: "#fcfdff", glyph: "#fcfdff" },
+      { id: "Concept-Mint",  label: "Mint",  c1: "#d4f491", c2: "#b0eec6", bg: "#ecf8d8", liq: "#48cd84", str: "#1e222c", hal: "#ffffff", glyph: "#1e222c" },
+      { id: "Concept-Yogurt",label: "Yogurt",c1: "#bee8ff", c2: "#a8d0ff", bg: "#e8f5ff", liq: "#44a5fa", str: "#1e222c", hal: "#ffffff", glyph: "#1e222c" }
+    ];
+
+    let activeTheme = THEMES[2]; // Default Mint
+
+    function buildMatrix() {
+      const tbody = document.getElementById("matrix-body");
+      tbody.innerHTML = "";
+      THEMES.forEach(t => {
+        const tr = document.createElement("tr");
+        const tdLabel = document.createElement("td");
+        tdLabel.className = "theme-label";
+        tdLabel.textContent = t.label;
+        tr.appendChild(tdLabel);
+
+        SLUGS.forEach(([slug, file, title]) => {
+          const td = document.createElement("td");
+          const div = document.createElement("div");
+          div.className = "sprite-cell";
+          div.style.backgroundImage = `url("./${t.id}/previews/${slug}_strip.png")`;
+          div.title = `${t.label} - ${title}`;
+          td.appendChild(div);
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updatePlayground(themeId) {
+      const pg = document.getElementById("playground");
+      pg.innerHTML = "";
+      document.body.style.cursor = `url("./${themeId}/01_normal.cur") 12 12, auto`;
+      SLUGS.forEach(([slug, file, title]) => {
+        const box = document.createElement("div");
+        box.className = "play-box";
+        const sp = document.createElement("div");
+        sp.className = "mini-sprite";
+        sp.style.backgroundImage = `url("./${themeId}/previews/${slug}_strip.png")`;
+        const span = document.createElement("span");
+        span.textContent = title;
+        box.appendChild(sp);
+        box.appendChild(span);
+        box.style.cursor = `url("./${themeId}/${file}") 12 12, pointer`;
+        pg.appendChild(box);
+      });
+    }
+
+    function setTheme(themeId, btn) {
+      document.querySelectorAll(".theme-switcher:first-of-type .theme-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      activeTheme = THEMES.find(t => t.id === themeId) || THEMES[2];
+      updatePlayground(themeId);
+    }
+
+    let trailMode = "bubble";
+    const trailNodes = [];
+    const trailCanvas = document.getElementById("trail-overlay");
+    const trailCtx = trailCanvas.getContext("2d");
+
+    function resizeTrailCanvas() {
+      trailCanvas.width = window.innerWidth;
+      trailCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeTrailCanvas);
+    resizeTrailCanvas();
+
+    function setTrailMode(mode, btn) {
+      trailMode = mode;
+      if (mode === "off") trailNodes.length = 0;
+      ["trail-btn-bubble", "trail-btn-ribbon", "trail-btn-sparkle", "trail-btn-off"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("active");
+      });
+      if (btn) btn.classList.add("active");
+    }
+
+    window.addEventListener("mousemove", e => {
+      if (trailMode === "off") return;
+      trailNodes.unshift({
+        x: e.clientX + 6,
+        y: e.clientY + 6,
+        age: 0,
+        dx: (Math.random() - 0.5) * 0.9,
+        dy: (Math.random() - 0.5) * 0.9
+      });
+      if (trailNodes.length > 22) trailNodes.pop();
+    });
+
+    function renderWebTrail(phase) {
+      trailCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+      if (trailMode === "off" || trailNodes.length === 0) return;
+
+      for (let i = trailNodes.length - 1; i >= 0; i--) {
+        trailNodes[i].age += 0.048;
+        if (trailMode === "sparkle") {
+          trailNodes[i].x += trailNodes[i].dx;
+          trailNodes[i].y += trailNodes[i].dy;
+        }
+        if (trailNodes[i].age >= 1.0) trailNodes.splice(i, 1);
+      }
+
+      const pal = activeTheme;
+      if (trailMode === "bubble") {
+        for (let i = trailNodes.length - 1; i >= 1; i -= 2) {
+          const n = trailNodes[i];
+          const life = 1.0 - n.age;
+          const r = 1.6 + 4.5 * life;
+          trailCtx.save();
+          trailCtx.globalAlpha = life * life * 0.9;
+          trailCtx.beginPath();
+          trailCtx.arc(n.x, n.y, r, 0, Math.PI * 2);
+          trailCtx.lineWidth = 3.2;
+          trailCtx.strokeStyle = pal.hal;
+          trailCtx.stroke();
+          trailCtx.lineWidth = 1.6;
+          trailCtx.strokeStyle = pal.str;
+          trailCtx.stroke();
+          trailCtx.fillStyle = (i % 4 === 0) ? pal.c2 : pal.c1;
+          trailCtx.fill();
+          trailCtx.restore();
+        }
+      } else if (trailMode === "ribbon" && trailNodes.length >= 2) {
+        for (let i = trailNodes.length - 1; i >= 1; i--) {
+          const n0 = trailNodes[i], n1 = trailNodes[i - 1];
+          const life = 1.0 - n0.age;
+          trailCtx.save();
+          trailCtx.globalAlpha = life * 0.88;
+          trailCtx.lineCap = "round";
+          trailCtx.beginPath();
+          trailCtx.moveTo(n0.x, n0.y);
+          trailCtx.lineTo(n1.x, n1.y);
+          trailCtx.lineWidth = Math.max(1.2, 7.2 * life) + 2.4;
+          trailCtx.strokeStyle = pal.str;
+          trailCtx.stroke();
+          trailCtx.lineWidth = Math.max(1.2, 7.2 * life);
+          trailCtx.strokeStyle = pal.c1;
+          trailCtx.stroke();
+          trailCtx.restore();
+        }
+      } else if (trailMode === "sparkle") {
+        for (let i = trailNodes.length - 1; i >= 0; i--) {
+          const n = trailNodes[i];
+          const life = 1.0 - n.age;
+          const r = 1.5 + 4.8 * life;
+          const ir = r * 0.36;
+          trailCtx.save();
+          trailCtx.globalAlpha = life * 0.92;
+          trailCtx.beginPath();
+          trailCtx.moveTo(n.x, n.y - r);
+          trailCtx.lineTo(n.x + ir, n.y - ir);
+          trailCtx.lineTo(n.x + r, n.y);
+          trailCtx.lineTo(n.x + ir, n.y + ir);
+          trailCtx.lineTo(n.x, n.y + r);
+          trailCtx.lineTo(n.x - ir, n.y + ir);
+          trailCtx.lineTo(n.x - r, n.y);
+          trailCtx.lineTo(n.x - ir, n.y - ir);
+          trailCtx.closePath();
+          trailCtx.lineWidth = 1.4;
+          trailCtx.strokeStyle = pal.str;
+          trailCtx.stroke();
+          trailCtx.fillStyle = pal.c1;
+          trailCtx.fill();
+          trailCtx.restore();
+        }
+      }
+    }
+
+    // Live 60fps Canvas Renderer for Fluid Preview Cards
+    function drawPointerPath(ctx, ox, oy, scale, phase = 0) {
+      const theta = phase * Math.PI * 2;
+      const ws = Math.sin(theta);
+      const wc = Math.cos(theta);
+
+      ctx.save();
+      ctx.translate(ox, oy);
+      ctx.scale(scale, scale);
+
+      // Anchor at top-left apex (18, 16) for subtle breathing
+      ctx.translate(18, 16);
+      ctx.scale(1.0 + 0.035 * ws, 1.0 - 0.028 * ws);
+      ctx.translate(-18, -16);
+
+      // Subtle concave tail micro-arc ripple
+      const arcX = 38 + 1.1 * wc;
+      const arcY = 56 - 1.1 * ws;
+
+      ctx.beginPath();
+      ctx.moveTo(18, 16);
+      ctx.lineTo(18, 66);
+      ctx.quadraticCurveTo(18, 74, 25, 70);
+      ctx.quadraticCurveTo(arcX, arcY, 56, 48);
+      ctx.quadraticCurveTo(64, 44, 56, 38);
+      ctx.lineTo(25, 13);
+      ctx.quadraticCurveTo(18, 9, 18, 16);
+      ctx.closePath();
+      ctx.restore();
+    }
+
+    function drawHandPath(ctx, ox, oy, scale, phase = 0) {
+      const tap = Math.sin(phase * Math.PI * 2) * 3.2;
+      ctx.save();
+      ctx.translate(ox, oy);
+      ctx.scale(scale, scale);
+      ctx.beginPath();
+      ctx.roundRect(28, 18 + tap, 13, 42 - tap, 6.5);
+      ctx.roundRect(40, 34, 13, 30, 6.5);
+      ctx.roundRect(51, 38, 13, 28, 6.5);
+      ctx.roundRect(28, 42, 36, 26, 12);
+      ctx.restore();
+    }
+
+    function drawHourglass(ctx, cx, cy, scale, phase, pal) {
+      const flowEnd = 0.72;
+      let flowT = 1.0;
+      let rot = 0.0;
+      if (phase < flowEnd) {
+        flowT = phase / flowEnd;
+      } else {
+        const ft = (phase - flowEnd) / (1.0 - flowEnd);
+        const ease = ft < 0.5 ? 4 * ft * ft * ft : 1 - Math.pow(-2 * ft + 2, 3) / 2;
+        rot = ease * Math.PI;
+      }
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.scale(scale, scale);
+
+      const glassPath = () => {
+        ctx.beginPath();
+        ctx.moveTo(-15, -26);
+        ctx.lineTo(15, -26);
+        ctx.quadraticCurveTo(16, -12, 5, 0);
+        ctx.quadraticCurveTo(16, 12, 15, 26);
+        ctx.lineTo(-15, 26);
+        ctx.quadraticCurveTo(-16, 12, -5, 0);
+        ctx.quadraticCurveTo(-16, -12, -15, -26);
+        ctx.closePath();
+      };
+
+      // Halo + Stroke + Fill
+      glassPath();
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = pal.hal;
+      ctx.lineJoin = "round";
+      ctx.stroke();
+
+      ctx.lineWidth = 5.5;
+      ctx.strokeStyle = pal.str;
+      ctx.stroke();
+      ctx.fillStyle = pal.bg;
+      ctx.fill();
+
+      // Clip inside glass to draw flowing liquid
+      ctx.save();
+      glassPath();
+      ctx.clip();
+
+      ctx.fillStyle = pal.liq;
+      // Top draining liquid
+      const topY = -24 + 23 * flowT;
+      ctx.beginPath();
+      ctx.moveTo(-18, topY);
+      for (let x = -18; x <= 18; x += 3) {
+        const wy = topY + Math.sin(x * 0.25 + phase * 18) * 1.8 * (1 - flowT);
+        ctx.lineTo(x, wy);
+      }
+      ctx.lineTo(18, 0);
+      ctx.lineTo(-18, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Center falling stream
+      if (flowT < 0.96) {
+        ctx.fillRect(-1.8, -1, 3.6, 27);
+      }
+
+      // Bottom filling liquid with wave
+      const botY = 26 - 21 * flowT;
+      ctx.beginPath();
+      ctx.moveTo(-18, botY);
+      for (let x = -18; x <= 18; x += 3) {
+        const wy = botY + Math.cos(x * 0.25 - phase * 18) * 2.0 * Math.sin(flowT * Math.PI);
+        ctx.lineTo(x, wy);
+      }
+      ctx.lineTo(18, 28);
+      ctx.lineTo(-18, 28);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Top & bottom caps
+      ctx.fillStyle = pal.str;
+      ctx.beginPath();
+      ctx.roundRect(-18, -29, 36, 5, 2.5);
+      ctx.roundRect(-18, 24, 36, 5, 2.5);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function styleAndFill(ctx, pal, phase) {
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = pal.hal;
+      ctx.stroke();
+      ctx.lineWidth = 5.5;
+      ctx.strokeStyle = pal.str;
+      ctx.stroke();
+
+      // Base tone 1 fill
+      ctx.fillStyle = pal.c1;
+      ctx.fill();
+
+      // Clip inside the cursor body to draw the soft, low-amplitude two-tone S-wave!
+      ctx.save();
+      ctx.clip();
+
+      ctx.translate(46, 52);
+      ctx.rotate(-0.52);
+
+      ctx.beginPath();
+      for (let u = -60; u <= 60; u += 2) {
+        const v = 3.6 * Math.sin(u * 0.09 - phase * Math.PI * 2);
+        if (u === -60) ctx.moveTo(u, v);
+        else ctx.lineTo(u, v);
+      }
+      ctx.lineTo(60, 70);
+      ctx.lineTo(-60, 70);
+      ctx.closePath();
+      ctx.fillStyle = pal.c2;
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawBadge(ctx, cx, cy, r, pal, phase, glyphType) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = pal.hal;
+      ctx.stroke();
+      ctx.lineWidth = 5.5;
+      ctx.strokeStyle = pal.str;
+      ctx.stroke();
+
+      const grad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+      grad.addColorStop(0, pal.bg);
+      grad.addColorStop(0.5 + 0.4 * Math.sin(phase * Math.PI * 2), pal.liq);
+      grad.addColorStop(1, pal.bg);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (glyphType === "?") {
+        // Stroke-by-stroke write [0, 0.58), then elastic pop-out bounce [0.58, 0.92)
+        const writeProg = Math.min(1.0, phase / 0.56);
+        let popScale = 1.0, jumpY = 0.0;
+        if (phase >= 0.58 && phase < 0.92) {
+          const bt = (phase - 0.58) / 0.34;
+          const popWave = Math.sin(bt * Math.PI);
+          popScale = 1.0 + 0.42 * popWave;
+          jumpY = -5.5 * popWave;
+        }
+        ctx.save();
+        ctx.translate(cx, cy + jumpY);
+        ctx.scale(popScale, popScale);
+        ctx.strokeStyle = pal.glyph;
+        ctx.fillStyle = pal.glyph;
+        ctx.lineWidth = 4.6;
+
+        if (writeProg > 0.02) {
+          const hookProg = Math.min(1.0, writeProg / 0.55);
+          ctx.beginPath();
+          ctx.arc(0, -5, 6.2, -Math.PI * 0.88, -Math.PI * 0.88 + hookProg * Math.PI * 1.18);
+          if (writeProg > 0.55) {
+            const stemProg = Math.min(1.0, (writeProg - 0.55) / 0.25);
+            ctx.lineTo(0, -1 + 4.5 * stemProg);
+          }
+          ctx.stroke();
+        }
+        if (writeProg > 0.80) {
+          const dotProg = Math.min(1.0, (writeProg - 0.80) / 0.20);
+          ctx.beginPath();
+          ctx.arc(0, 10, 2.8 * dotProg, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      } else if (glyphType === "x") {
+        // Red accent X: stroke 1 (\) -> stroke 2 (/) -> elastic pop-out bounce!
+        const writeProg = Math.min(1.0, phase / 0.52);
+        let popScale = 1.0, jumpY = 0.0;
+        if (phase >= 0.54 && phase < 0.92) {
+          const bt = (phase - 0.54) / 0.38;
+          const popWave = Math.sin(bt * Math.PI);
+          popScale = 1.0 + 0.44 * popWave;
+          jumpY = -5.5 * popWave;
+        }
+        ctx.save();
+        ctx.translate(cx, cy + jumpY);
+        ctx.scale(popScale, popScale);
+        ctx.lineCap = "round";
+
+        const drawXStrokes = () => {
+          ctx.beginPath();
+          if (writeProg > 0.03) {
+            const p1 = Math.min(1.0, writeProg / 0.48);
+            ctx.moveTo(-7.5, -7.5);
+            ctx.lineTo(-7.5 + 15.0 * p1, -7.5 + 15.0 * p1);
+          }
+          if (writeProg > 0.50) {
+            const p2 = Math.min(1.0, (writeProg - 0.50) / 0.48);
+            ctx.moveTo(7.5, -7.5);
+            ctx.lineTo(7.5 - 15.0 * p2, -7.5 + 15.0 * p2);
+          }
+        };
+        drawXStrokes();
+        ctx.lineWidth = 6.8;
+        ctx.strokeStyle = "#5c0f1e";
+        ctx.stroke();
+        drawXStrokes();
+        ctx.lineWidth = 4.6;
+        ctx.strokeStyle = "#ff3452";
+        ctx.stroke();
+        ctx.restore();
+      } else if (glyphType === "pin") {
+        ctx.strokeStyle = pal.glyph;
+        ctx.fillStyle = pal.glyph;
+        ctx.lineWidth = 4.2;
+        ctx.beginPath();
+        ctx.roundRect(cx - 5, cy - 8, 10, 8, 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(cx - 7, cy);
+        ctx.lineTo(cx + 7, cy);
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx, cy + 10);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function animateCanvases(ts) {
+      const phase = (ts % 2200) / 2200;
+      const pal = activeTheme;
+
+      // 0. Normal (Waterdrop jelly breathing + tail-wing micro-arc + S-wave liquid flow)
+      const cNorm = document.getElementById("cv-normal").getContext("2d");
+      cNorm.clearRect(0, 0, 128, 128);
+      drawPointerPath(cNorm, 18, 10, 1.38, phase);
+      styleAndFill(cNorm, pal, phase);
+
+      // 1. Working
+      const cWork = document.getElementById("cv-working").getContext("2d");
+      cWork.clearRect(0, 0, 128, 128);
+      drawHourglass(cWork, 82, 68, 1.05, phase, pal);
+      drawPointerPath(cWork, 6, 12, 1.15, phase);
+      styleAndFill(cWork, pal, phase);
+
+      // 2. Busy
+      const cBusy = document.getElementById("cv-busy").getContext("2d");
+      cBusy.clearRect(0, 0, 128, 128);
+      drawHourglass(cBusy, 64, 64, 1.35, phase, pal);
+
+      // 3. Help
+      const cHelp = document.getElementById("cv-help").getContext("2d");
+      cHelp.clearRect(0, 0, 128, 128);
+      drawPointerPath(cHelp, 8, 12, 1.15, phase);
+      styleAndFill(cHelp, pal, phase);
+      drawBadge(cHelp, 82, 62, 22, pal, phase, "?");
+
+      // 4. Unavailable
+      const cUn = document.getElementById("cv-unavail").getContext("2d");
+      cUn.clearRect(0, 0, 128, 128);
+      drawPointerPath(cUn, 8, 12, 1.15, phase);
+      styleAndFill(cUn, pal, phase);
+      drawBadge(cUn, 82, 62, 22, pal, phase, "x");
+
+      // 5. Pin
+      const bob = Math.sin(phase * Math.PI * 2) * 3.5;
+      const cPin = document.getElementById("cv-pin").getContext("2d");
+      cPin.clearRect(0, 0, 128, 128);
+      drawBadge(cPin, 86, 60 + bob, 21, pal, phase, "pin");
+      drawHandPath(cPin, 2, 14, 1.12, phase);
+      styleAndFill(cPin, pal, phase);
+
+      // 6. Link
+      const cLink = document.getElementById("cv-link").getContext("2d");
+      cLink.clearRect(0, 0, 128, 128);
+      drawHandPath(cLink, 18, 12, 1.25, phase);
+      styleAndFill(cLink, pal, phase);
+
+      renderWebTrail(phase);
+      requestAnimationFrame(animateCanvases);
+    }
+
+    buildMatrix();
+    updatePlayground(activeTheme.id);
+    requestAnimationFrame(animateCanvases);
+  </script>
+</body>
+</html>
